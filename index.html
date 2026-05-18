@@ -1,199 +1,410 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Банковская карта</title>
+<title>КТ №5. Банковская карта</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',sans-serif;background:#0e0e12;color:#ccc;display:flex;flex-direction:column;align-items:center;padding:40px 16px}
-.card-scene{width:380px;height:230px;perspective:800px;margin-bottom:10px}
-.card{width:100%;height:100%;position:relative;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
-.card.flipped{transform:rotateY(180deg)}
-.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 40px #0005;background:linear-gradient(135deg,#1a1a2e,#16213e)}
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.chip{width:48px;height:36px;filter:drop-shadow(0 1px 2px #0004)}
-.bank-select{display:flex;gap:6px}
-.bank-select button{padding:5px 12px;border-radius:6px;border:1px solid #fff3;background:#fff1;color:#fff9;font-size:11px;font-weight:600;cursor:pointer}
-.bank-select button.active{background:#fff3;color:#fff;border-color:#fff6}
-.card input,.card select{background:none;border:none;outline:none;color:#fff;font-family:'Consolas',monospace;caret-color:#6366f1;border-bottom:1px solid #fff3;padding:4px 0}
-.card input::placeholder{color:#fff3}
-.card select option{background:#1a1a2e;color:#fff}
-.num-input{width:100%;font-size:21px;letter-spacing:3.5px}
-.card-bottom{display:flex;justify-content:space-between;align-items:flex-end}
-.field label{display:block;font-size:8px;color:#fff6;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
-.holder-input{width:150px;font-size:13px;font-weight:600;text-transform:uppercase;font-family:'Segoe UI',sans-serif}
-.expiry{display:flex;gap:4px;align-items:center}
-.expiry select{font-size:13px;font-weight:600;padding:4px 6px;border-radius:4px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23fff6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:16px;background-color:transparent}
-.expiry span{color:#fff5}
-.system-logo{font-weight:900;font-size:18px;min-width:60px;text-align:right}
-.card-back{transform:rotateY(180deg)}
-.magstrip{height:42px;background:#111;border-radius:2px}
-.cvv-row{display:flex;align-items:center;gap:12px}
-.cvv-label{font-size:10px;color:#fff7;text-transform:uppercase;letter-spacing:1px}
-.cvv-strip{flex:1;height:36px;background:#eee;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
-.cvv-strip input{width:50px;text-align:right;font-size:16px;font-weight:700;color:#333;letter-spacing:3px}
-.flip-hint{font-size:10px;color:#fff4;text-align:center}
-.error-msg{height:20px;font-size:12px;color:#f87171;margin-bottom:8px;text-align:center}
-.submit-btn{padding:14px 48px;border-radius:10px;border:none;background:#333;color:#555;font-size:15px;font-weight:700;cursor:not-allowed;margin-bottom:36px}
-.submit-btn.ready{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;cursor:pointer}
-.table-wrap{width:100%;max-width:660px;display:none}
-.table-wrap h2{font-size:15px;color:#999;margin-bottom:8px}
-table{width:100%;border:2px solid #555;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #444;padding:8px 10px;text-align:left}
-th{background:#1e1e2a;color:#aaa;font-weight:600}
-td{color:#ccc}
-.theme-sber .card-face{background:linear-gradient(135deg,#21A038,#1a8a2e)}
-.theme-tbank .card-face{background:linear-gradient(135deg,#1a1a1a,#333)}
-.theme-tbank .bank-select button.active{color:#FFDD2D;border-color:#FFDD2D}
-.theme-alfa .card-face{background:linear-gradient(135deg,#7B1B3A,#4A0E23)}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0d0d12;
+    color: #e8e8ee;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 24px; font-weight: 600; }
+  h2 { font-size: 20px; margin: 32px 0 16px; font-weight: 600; }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .main { grid-template-columns: 1fr; }
+  }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a8a8b3; }
+  input, select {
+    background: #1a1a22;
+    border: 1px solid #2a2a35;
+    color: #e8e8ee;
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input:focus, select:focus { border-color: #7c5cff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button {
+    margin-top: 8px;
+    background: #7c5cff;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  button:hover { background: #6a4aed; }
+
+  .card {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1.586 / 1;
+    border-radius: 16px;
+    padding: 22px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2a2a35 0%, #3a3a48 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background .35s ease;
+    font-family: "Courier New", monospace;
+  }
+  .card.bank-sber  { background: linear-gradient(135deg, #1a9c5c 0%, #0d5e37 100%); }
+  .card.bank-tbank { background: linear-gradient(135deg, #ffdd2d 0%, #f0b800 100%); color: #1a1a1a; }
+  .card.bank-alfa  { background: linear-gradient(135deg, #ef3124 0%, #a31d13 100%); }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .bank-name {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .bank-name.shown { opacity: 1; }
+
+  .chip {
+    width: 38px; height: 28px;
+    background: linear-gradient(135deg, #d4b85a, #a08832);
+    border-radius: 5px;
+    position: relative;
+  }
+  .chip::before {
+    content: "";
+    position: absolute; inset: 4px;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 3px;
+  }
+
+  .card-number {
+    font-size: clamp(15px, 4.2vw, 20px);
+    letter-spacing: 2px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .holder-block, .expires-block { font-family: -apple-system, sans-serif; }
+  .label-mini {
+    font-size: 9px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .holder-val {
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .expires-val { font-size: 14px; font-weight: 600; }
+
+  .pay-logo {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+  }
+  .pay-logo .visa {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .card.bank-tbank .pay-logo .visa { color: #1a3a8f; }
+
+  .pay-logo .mc {
+    display: flex;
+    position: relative;
+    width: 50px; height: 30px;
+  }
+  .pay-logo .mc::before, .pay-logo .mc::after {
+    content: "";
+    position: absolute;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    top: 0;
+  }
+  .pay-logo .mc::before { left: 0; background: #eb001b; }
+  .pay-logo .mc::after  { right: 0; background: #f79e1b; mix-blend-mode: multiply; }
+
+  .pay-logo .mir {
+    font-family: -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(90deg, #0fa650 0%, #4db748 50%, #4db748 100%);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #14141c;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #22222c;
+  }
+  th { background: #1c1c26; color: #a8a8b3; font-weight: 600; font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #1a1a24; }
+  .empty-row td {
+    text-align: center;
+    color: #66667a;
+    font-style: italic;
+    padding: 22px;
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <h1>КТ №5. Банковская карта</h1>
 
-<div class="card-scene">
-  <div class="card" id="card" onclick="flipCard()">
-    <div class="card-face card-front">
+  <div class="main">
+    <form id="cardForm" autocomplete="off">
+      <label>Название банка
+        <select name="bank" id="bank" required>
+          <option value="">— выберите —</option>
+          <option value="sber">Сбер</option>
+          <option value="tbank">Т-Банк</option>
+          <option value="alfa">Альфа-Банк</option>
+        </select>
+      </label>
+
+      <label>Тип платёжной системы
+        <select name="paySystem" id="paySystem" required>
+          <option value="">— выберите —</option>
+          <option value="visa">Visa</option>
+          <option value="mc">MasterCard</option>
+          <option value="mir">МИР</option>
+        </select>
+      </label>
+
+      <label>Номер карты (16 цифр)
+        <input type="text" id="number" name="number"
+               maxlength="19" inputmode="numeric"
+               placeholder="0000 0000 0000 0000" required>
+      </label>
+
+      <label>Имя держателя карты
+        <input type="text" id="holder" name="holder"
+               placeholder="IVAN IVANOV" required>
+      </label>
+
+      <div class="row">
+        <label>Месяц
+          <select name="month" id="month" required>
+            <option value="">ММ</option>
+          </select>
+        </label>
+        <label>Год
+          <select name="year" id="year" required>
+            <option value="">ГГ</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Добавить карту</button>
+    </form>
+
+    <div class="card" id="card">
       <div class="card-top">
-        <div class="bank-select" id="bankBtns">
-          <button onclick="pickBank('sber',this);event.stopPropagation()">Сбер</button>
-          <button onclick="pickBank('tbank',this);event.stopPropagation()">Т-Банк</button>
-          <button onclick="pickBank('alfa',this);event.stopPropagation()">Альфа</button>
-        </div>
-        <svg class="chip" viewBox="0 0 50 38" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="48" height="36" rx="5" fill="#d4a530" stroke="#9a7520" stroke-width="1.2"/>
-          <rect x="5" y="5" width="40" height="28" rx="3" fill="#e8b84a" stroke="#b8892a" stroke-width=".8"/>
-          <line x1="25" y1="5" x2="25" y2="33" stroke="#b8892a" stroke-width="1"/>
-          <line x1="5" y1="19" x2="45" y2="19" stroke="#b8892a" stroke-width="1"/>
-          <path d="M5 12Q12 12 12 5M5 26Q12 26 12 33M45 12Q38 12 38 5M45 26Q38 26 38 33M5 14Q9 19 5 24M45 14Q41 19 45 24" fill="none" stroke="#b8892a" stroke-width="1"/>
-        </svg>
+        <div class="bank-name" id="bankName"></div>
+        <div class="chip"></div>
       </div>
-      <input class="num-input" id="numIn" placeholder="0000 0000 0000 0000" maxlength="19" onclick="event.stopPropagation()" oninput="onNum(this)">
+      <div class="card-number" id="prevNumber">0000 0000 0000 0000</div>
       <div class="card-bottom">
-        <div class="field">
-          <label>Card Holder</label>
-          <input class="holder-input" id="nameIn" placeholder="IVAN IVANOV" onclick="event.stopPropagation()" oninput="onName(this)">
+        <div class="holder-block">
+          <div class="label-mini">Card Holder</div>
+          <div class="holder-val" id="prevHolder">CARD HOLDER</div>
         </div>
-        <div class="field">
-          <label>Expires</label>
-          <div class="expiry">
-            <select id="mmIn" onclick="event.stopPropagation()" onchange="check()">
-              <option value="">MM</option>
-              <option>01</option><option>02</option><option>03</option><option>04</option>
-              <option>05</option><option>06</option><option>07</option><option>08</option>
-              <option>09</option><option>10</option><option>11</option><option>12</option>
-            </select>
-            <span>/</span>
-            <select id="yyIn" onclick="event.stopPropagation()" onchange="check()">
-              <option value="">ГГ</option>
-              <option>25</option><option>26</option><option>27</option><option>28</option>
-              <option>29</option><option>30</option><option>31</option><option>32</option>
-            </select>
-          </div>
+        <div class="expires-block">
+          <div class="label-mini">Expires</div>
+          <div class="expires-val" id="prevExpires">MM/ГГ</div>
         </div>
-        <div class="system-logo" id="sysLogo"></div>
+        <div class="pay-logo" id="payLogo"></div>
       </div>
-    </div>
-    <div class="card-face card-back">
-      <div class="magstrip"></div>
-      <div class="cvv-row">
-        <span class="cvv-label">CVV</span>
-        <div class="cvv-strip">
-          <input id="cvvIn" type="password" maxlength="3" placeholder="•••" onclick="event.stopPropagation()" oninput="onDigits(this)">
-        </div>
-      </div>
-      <div class="flip-hint">Нажмите, чтобы вернуться</div>
     </div>
   </div>
-</div>
 
-<div class="error-msg" id="err"></div>
-<button class="submit-btn" id="subBtn" onclick="submit()">Добавить</button>
-
-<div class="table-wrap" id="tWrap">
-  <h2 id="tTitle">Сохранённые карты</h2>
-  <table>
-    <thead><tr><th>№</th><th>Банк</th><th>Система</th><th>Номер</th><th>Держатель</th><th>Срок</th></tr></thead>
-    <tbody id="tBody"></tbody>
+  <h2>Сохранённые карты</h2>
+  <table id="cardsTable">
+    <thead>
+      <tr>
+        <th>№</th><th>Банк</th><th>Система</th><th>Номер</th><th>Держатель</th><th>Срок</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+      <tr class="empty-row"><td colspan="6">Пока нет добавленных карт</td></tr>
+    </tbody>
   </table>
 </div>
 
 <script>
-var bank='', n=0;
-var B={sber:{l:'СберБанк',t:'theme-sber'},tbank:{l:'Т-Банк',t:'theme-tbank'},alfa:{l:'Альфа-Банк',t:'theme-alfa'}};
-var S={'4':'Visa','5':'Mastercard','2':'МИР'};
+  const BANKS = {
+    sber:  { label: 'Сбер',       cls: 'bank-sber',  name: 'СБЕР' },
+    tbank: { label: 'Т-Банк',     cls: 'bank-tbank', name: 'Т-БАНК' },
+    alfa:  { label: 'Альфа-Банк', cls: 'bank-alfa',  name: 'АЛЬФА' }
+  };
+  const PAY_SYSTEMS = {
+    visa: { label: 'Visa',       html: '<span class="visa">VISA</span>' },
+    mc:   { label: 'MasterCard', html: '<span class="mc"></span>' },
+    mir:  { label: 'МИР',        html: '<span class="mir">МИР</span>' }
+  };
 
-function $(id){return document.getElementById(id)}
-
-function flipCard(){$('card').classList.toggle('flipped')}
-
-function pickBank(k,btn){
-  bank=k;
-  $('card').className='card '+B[k].t;
-  var a=$('bankBtns').children;
-  for(var i=0;i<a.length;i++) a[i].className='';
-  btn.className='active';
-  check();
-}
-
-function onNum(el){
-  var d=el.value.replace(/\D/g,'').slice(0,16),p=[];
-  for(var i=0;i<d.length;i+=4) p.push(d.slice(i,i+4));
-  el.value=p.join(' ');
-  var logo=$('sysLogo'),err=$('err');
-  if(!d){logo.innerHTML='';err.textContent=''}
-  else if(S[d[0]]){
-    err.textContent='';
-    if(d[0]==='4') logo.innerHTML='<i style="letter-spacing:-1px;font-size:20px">VISA</i>';
-    else if(d[0]==='5') logo.innerHTML='<span style="display:inline-flex"><span style="width:18px;height:18px;border-radius:50%;background:#EB001B;display:inline-block"></span><span style="width:18px;height:18px;border-radius:50%;background:#F79E1B;display:inline-block;margin-left:-8px;opacity:.85"></span></span>';
-    else logo.innerHTML='<span style="background:linear-gradient(90deg,#06F,#0AF,#4BD964);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:16px">МИР</span>';
-  }else{
-    logo.innerHTML='<span style="color:#f87171">✕</span>';
-    err.textContent='Введите верные данные банковской карты';
+  const monthSel = document.getElementById('month');
+  for (let i = 1; i <= 12; i++) {
+    const v = String(i).padStart(2, '0');
+    monthSel.insertAdjacentHTML('beforeend', `<option value="${v}">${v}</option>`);
   }
-  check();
-}
-
-function onName(el){
-  el.value=el.value.replace(/[^a-zA-Zа-яА-ЯёЁ\s\-]/g,'').toUpperCase();
-  check();
-}
-
-function onDigits(el){
-  el.value=el.value.replace(/\D/g,'');
-  check();
-}
-
-function check(){
-  var num=$('numIn').value.replace(/\s/g,'');
-  var ok=bank&&num.length===16&&S[num[0]]&&$('nameIn').value.trim()&&$('mmIn').value&&$('yyIn').value&&$('cvvIn').value.length===3;
-  $('subBtn').className=ok?'submit-btn ready':'submit-btn';
-}
-
-function submit(){
-  if($('subBtn').className.indexOf('ready')===-1) return;
-  n++;
-  var num=$('numIn').value.replace(/\s/g,'');
-  var cells=[n,B[bank].l,S[num[0]],'•••• '+num.slice(-4),$('nameIn').value,$('mmIn').value+'/'+$('yyIn').value];
-  var tr=document.createElement('tr');
-  for(var i=0;i<cells.length;i++){
-    var td=document.createElement('td');
-    td.textContent=cells[i];
-    tr.append(td);
+  const yearSel = document.getElementById('year');
+  const curYear = new Date().getFullYear();
+  for (let y = curYear; y <= curYear + 12; y++) {
+    const v = String(y).slice(-2);
+    yearSel.insertAdjacentHTML('beforeend', `<option value="${v}">${v}</option>`);
   }
-  $('tBody').append(tr);
-  $('tWrap').style.display='block';
-  $('tTitle').textContent='Сохранённые карты ('+n+')';
-  $('card').classList.remove('flipped');
-  ['numIn','nameIn','cvvIn'].forEach(function(id){$(id).value=''});
-  $('mmIn').value='';$('yyIn').value='';
-  $('sysLogo').innerHTML='';$('err').textContent='';
-  $('card').className='card';
-  bank='';
-  var a=$('bankBtns').children;
-  for(var i=0;i<a.length;i++) a[i].className='';
-  $('subBtn').className='submit-btn';
-}
+
+  const form       = document.getElementById('cardForm');
+  const cardEl     = document.getElementById('card');
+  const bankNameEl = document.getElementById('bankName');
+  const numberEl   = document.getElementById('number');
+  const prevNumber = document.getElementById('prevNumber');
+  const holderEl   = document.getElementById('holder');
+  const prevHolder = document.getElementById('prevHolder');
+  const prevExpEl  = document.getElementById('prevExpires');
+  const payLogoEl  = document.getElementById('payLogo');
+  const tbody      = document.getElementById('tbody');
+  numberEl.addEventListener('input', () => {
+    const digits = numberEl.value.replace(/\D/g, '').slice(0, 16);
+    numberEl.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    updatePreview();
+  });
+
+  holderEl.addEventListener('input', () => {
+    holderEl.value = holderEl.value.replace(/[^a-zA-Zа-яА-Я\s\-]/g, '').toUpperCase();
+    updatePreview();
+  });
+
+  form.addEventListener('input', updatePreview);
+  form.addEventListener('change', updatePreview);
+
+  function updatePreview() {
+    const data = new FormData(form);
+    const bank = data.get('bank');
+    const pay  = data.get('paySystem');
+    const num  = data.get('number') || '';
+    const hold = data.get('holder') || '';
+    const mm   = data.get('month');
+    const yy   = data.get('year');
+
+    cardEl.classList.remove('bank-sber', 'bank-tbank', 'bank-alfa');
+    if (bank && BANKS[bank]) {
+      cardEl.classList.add(BANKS[bank].cls);
+      bankNameEl.textContent = BANKS[bank].name;
+      bankNameEl.classList.add('shown');
+    } else {
+      bankNameEl.textContent = '';
+      bankNameEl.classList.remove('shown');
+    }
+
+    payLogoEl.innerHTML = pay && PAY_SYSTEMS[pay] ? PAY_SYSTEMS[pay].html : '';
+
+    prevNumber.textContent = num.length ? num.padEnd(19, '•').slice(0, 19) : '0000 0000 0000 0000';
+
+    prevHolder.textContent = hold.trim() ? hold.toUpperCase() : 'CARD HOLDER';
+
+    prevExpEl.textContent = (mm || 'MM') + '/' + (yy || 'ГГ');
+  }
+
+  let counter = 0;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const digits = numberEl.value.replace(/\s/g, '');
+    if (digits.length !== 16) {
+      numberEl.focus();
+      numberEl.style.borderColor = '#ff5577';
+      setTimeout(() => numberEl.style.borderColor = '', 1500);
+      return;
+    }
+
+    const data = new FormData(form);
+    const bank = BANKS[data.get('bank')].label;
+    const pay  = PAY_SYSTEMS[data.get('paySystem')].label;
+    const num  = numberEl.value;
+    const hold = data.get('holder').toUpperCase();
+    const exp  = data.get('month') + '/' + data.get('year');
+
+    const empty = tbody.querySelector('.empty-row');
+    if (empty) empty.remove();
+
+    counter++;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${counter}</td>
+      <td>${bank}</td>
+      <td>${pay}</td>
+      <td>${num}</td>
+      <td>${hold}</td>
+      <td>${exp}</td>`;
+    tbody.appendChild(tr);
+
+    form.reset();
+    updatePreview();
+  });
+
+  updatePreview();
 </script>
 </body>
 </html>
